@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { api } from '../services/api.js';
+import { api, API_ORIGIN } from '../services/api.js';
 import { useAuthStore } from './useAuthStore.js';
 import { socketService } from '../services/socketService.js';
 import type { Conversation, Message, LLMModel, Attachment, Citation } from '../types/index.js';
@@ -343,7 +343,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
 
     try {
-      const response = await fetch('/api/chat/stream', {
+      const response = await fetch(`${API_ORIGIN}/api/chat/stream`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

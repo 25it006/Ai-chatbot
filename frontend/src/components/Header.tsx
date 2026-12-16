@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import { useChatStore } from '../store/useChatStore.js';
+import { API_ORIGIN } from '../services/api.js';
 import type { ModelOption } from '../types/index.js';
 import type { ConnectionStatus } from '../services/socketService.js';
 
@@ -90,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({ connStatus, onOpenCommandPalette
 
   const handleExport = (format: 'json' | 'markdown') => {
     if (!activeConversationId) return;
-    window.open(`/api/conversations/${activeConversationId}/export?format=${format}`, '_blank');
+    window.open(`${API_ORIGIN}/api/conversations/${activeConversationId}/export?format=${format}`, '_blank');
     setExportDropdownOpen(false);
   };
 

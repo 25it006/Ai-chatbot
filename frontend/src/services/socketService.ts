@@ -6,6 +6,7 @@
  */
 
 import { io as ioClient, Socket } from 'socket.io-client';
+import { API_ORIGIN } from './api.js';
 
 type SocketEventHandler = (data: unknown) => void;
 export type ConnectionStatus = 'connected' | 'reconnecting' | 'offline';
@@ -27,7 +28,7 @@ class SocketService {
       this.socket.disconnect();
     }
 
-    this.socket = ioClient('/', {
+    this.socket = ioClient(API_ORIGIN || '/', {
       path: '/socket.io/',
       query: { token },
       reconnection: true,

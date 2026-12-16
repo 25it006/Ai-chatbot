@@ -23,6 +23,7 @@ import {
 import { CodeBlock } from './CodeBlock.js';
 import { useAuthStore } from '../store/useAuthStore.js';
 import { useChatStore } from '../store/useChatStore.js';
+import { API_ORIGIN } from '../services/api.js';
 import type { Message, Attachment, Citation } from '../types/index.js';
 
 interface MessageItemProps {
@@ -277,19 +278,20 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, isStreaming =
                     );
                   },
                   img({ src, alt }) {
+                    const resolvedSrc = src && src.startsWith('/uploads/') ? `${API_ORIGIN}${src}` : src;
                     return (
                       <div className="my-3 rounded-xl overflow-hidden max-w-md" style={{ border: '1px solid var(--hairline-accent)', background: 'rgba(20,7,13,0.65)' }}>
                         <img
-                          src={src}
+                          src={resolvedSrc}
                           alt={alt || 'Generated image'}
                           className="w-full h-auto max-h-96 object-cover block"
                           loading="lazy"
                         />
-                        {src && (
+                        {resolvedSrc && (
                           <div className="flex items-center justify-between px-3 py-2 text-xs" style={{ borderTop: '1px solid var(--hairline)' }}>
                             <span className="truncate mr-2" style={{ color: 'var(--text-muted)' }}>{alt || 'Generated Image'}</span>
                             <a
-                              href={src}
+                              href={resolvedSrc}
                               download
                               className="inline-flex items-center gap-1.5 font-medium shrink-0 px-2.5 py-1 rounded-lg transition-colors"
                               style={{ background: 'rgba(244,63,94,0.16)', color: 'var(--rose-200)', border: '1px solid var(--hairline-accent)' }}
@@ -303,11 +305,12 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, isStreaming =
                     );
                   },
                   a({ href, children }) {
-                    if (href && href.toLowerCase().endsWith('.pptx')) {
-                      const fileName = href.split('/').pop() || 'presentation.pptx';
+                    const resolvedHref = href && href.startsWith('/uploads/') ? `${API_ORIGIN}${href}` : href;
+                    if (resolvedHref && resolvedHref.toLowerCase().endsWith('.pptx')) {
+                      const fileName = resolvedHref.split('/').pop() || 'presentation.pptx';
                       return (
                         <a
-                          href={href}
+                          href={resolvedHref}
                           download={fileName}
                           className="my-2 flex items-center justify-between gap-3 px-4 py-3 rounded-xl no-underline transition-all max-w-md"
                           style={{

@@ -1,7 +1,8 @@
 import { useAuthStore } from '../store/useAuthStore.js';
 import type { Conversation, Message, User, Attachment, SearchHit } from '../types/index.js';
 
-const BASE_URL = '/api';
+export const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const BASE_URL = `${API_ORIGIN}/api`;
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = useAuthStore.getState().accessToken;

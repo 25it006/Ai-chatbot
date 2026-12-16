@@ -15,6 +15,7 @@ uploads/
 .env
 .env.local
 .env.*.local
+render-env.txt
 
 # OS files
 .DS_Store
