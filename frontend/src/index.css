@@ -1,0 +1,638 @@
+/* ============================================================
+   JD Varshan Chat Bot — "Elegant Rose" Design System
+   CSS Custom Properties + Utility Classes
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ------------ Google Fonts (loaded in HTML) ------------ */
+/* Playfair Display — display headers   */
+/* Poppins          — body / UI text    */
+/* JetBrains Mono   — code blocks       */
+
+/* ============================================================
+   DESIGN TOKENS — Dark "Elegant Rose" Theme
+   ============================================================ */
+@layer base {
+  :root {
+    /* Rose / Burgundy Palette */
+    --rose-950: #0d0204;
+    --rose-900: #1a0508;
+    --rose-850: #240609;
+    --rose-800: #3d0a10;
+    --rose-750: #4d0c14;
+    --rose-700: #5c0f16;
+    --rose-600: #7a1420;
+    --rose-500: #9b1d2b;
+    --rose-400: #c02336;
+    --rose-300: #e83d52;
+    --rose-200: #f07a88;
+    --rose-100: #f8bcc4;
+
+    /* Off-white / Parchment Text */
+    --parchment: #f5f0ee;
+    --parchment-muted: #c9bfbb;
+    --parchment-dim: #8a7f7c;
+
+    /* Glass / Translucent Surfaces */
+    --glass-dark: rgba(26, 5, 8, 0.82);
+    --glass-card: rgba(255, 255, 255, 0.04);
+    --glass-card-hover: rgba(255, 255, 255, 0.07);
+    --hairline: rgba(245, 240, 238, 0.10);
+    --hairline-accent: rgba(122, 20, 32, 0.55);
+
+    /* Theme tokens (dark default) */
+    --bg-primary: #1a0508;
+    --bg-secondary: #240609;
+    --bg-tertiary: #3d0a10;
+    --bg-sidebar: #120304;
+    --border-color: rgba(245, 240, 238, 0.08);
+    --border-accent: rgba(122, 20, 32, 0.50);
+    --text-primary: #f5f0ee;
+    --text-secondary: #c9bfbb;
+    --text-muted: #8a7f7c;
+    --accent: #7a1420;
+    --accent-bright: #9b1d2b;
+    --accent-glow: rgba(122, 20, 32, 0.35);
+    --accent-glow-sm: rgba(122, 20, 32, 0.20);
+    --user-bubble: #5c0f16;
+    --user-bubble-border: rgba(154, 28, 42, 0.50);
+    --assistant-bubble: rgba(255, 255, 255, 0.038);
+    --assistant-bubble-border: rgba(245, 240, 238, 0.08);
+    --input-bg: rgba(13, 2, 4, 0.85);
+    --input-border: rgba(245, 240, 238, 0.12);
+    --input-focus-border: rgba(122, 20, 32, 0.80);
+    --input-focus-glow: rgba(122, 20, 32, 0.22);
+    --scrollbar: rgba(122, 20, 32, 0.25);
+    --scrollbar-hover: rgba(122, 20, 32, 0.45);
+    --gradient-bg: radial-gradient(circle at 15% 15%, rgba(122, 20, 32, 0.18) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(92, 15, 22, 0.22) 0%, transparent 50%), linear-gradient(160deg, #1a0508 0%, #3d0a10 50%, #240609 100%);
+  }
+
+  /* ---------- Light "Ivory Rose" Theme ---------- */
+  .light {
+    --bg-primary: #fdf6f4;
+    --bg-secondary: #fff9f8;
+    --bg-tertiary: #f7eded;
+    --bg-sidebar: #f5ecea;
+    --border-color: rgba(92, 15, 22, 0.10);
+    --border-accent: rgba(92, 15, 22, 0.30);
+    --text-primary: #1a0508;
+    --text-secondary: #5c2228;
+    --text-muted: #9e6268;
+    --accent: #7a1420;
+    --accent-bright: #5c0f16;
+    --accent-glow: rgba(122, 20, 32, 0.18);
+    --accent-glow-sm: rgba(122, 20, 32, 0.10);
+    --user-bubble: #7a1420;
+    --user-bubble-border: rgba(92, 15, 22, 0.40);
+    --assistant-bubble: rgba(255, 255, 255, 0.85);
+    --assistant-bubble-border: rgba(92, 15, 22, 0.12);
+    --input-bg: rgba(255, 255, 255, 0.92);
+    --input-border: rgba(92, 15, 22, 0.18);
+    --input-focus-border: rgba(122, 20, 32, 0.65);
+    --input-focus-glow: rgba(122, 20, 32, 0.12);
+    --scrollbar: rgba(122, 20, 32, 0.18);
+    --scrollbar-hover: rgba(122, 20, 32, 0.35);
+    --hairline: rgba(92, 15, 22, 0.12);
+    --hairline-accent: rgba(122, 20, 32, 0.35);
+    --gradient-bg: radial-gradient(circle at 15% 15%, rgba(122, 20, 32, 0.08) 0%, transparent 45%), linear-gradient(160deg, #fdf6f4 0%, #f7eded 50%, #fff9f8 100%);
+  }
+
+  /* ---- Global box model & scrollbars ---- */
+  * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    background-image: var(--gradient-bg);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    background: rgba(122, 20, 32, 0.35);
+    color: #f5f0ee;
+  }
+}
+
+/* ============================================================
+   WEBKIT SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ============================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================ */
+
+/* Blinking cursor for streaming */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 15px;
+  background: var(--accent-bright);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 0.85s infinite;
+  border-radius: 2px;
+}
+
+/* Pulse glow for recording state */
+@keyframes rose-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+.animate-rose-pulse {
+  animation: rose-pulse 1.5s ease-in-out infinite;
+}
+
+/* Waveform bars animation */
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--accent-bright);
+  transform-origin: bottom;
+  animation: wave-bar 0.7s ease-in-out infinite;
+}
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.15s; }
+.wave-bar:nth-child(5) { animation-delay: 0.05s; }
+
+/* Status chip fade in */
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-chip-in {
+  animation: chip-in 0.2s ease-out forwards;
+}
+
+/* Command palette backdrop fade */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fade-in { animation: fade-in 0.15s ease-out forwards; }
+.animate-slide-up { animation: slide-up 0.18s ease-out forwards; }
+
+/* Spinning loader */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-rose {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ============================================================
+   GLASS PANELS
+   ============================================================ */
+.glass-panel {
+  background: var(--glass-dark);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--hairline);
+}
+.light .glass-panel {
+  background: rgba(253, 246, 244, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+}
+
+/* ============================================================
+   DECORATIVE CORNER-BRACKET FLOURISH (pure CSS)
+   Used as ::before / ::after on elements with .corner-frame
+   ============================================================ */
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--hairline-accent);
+  border-style: solid;
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+.corner-frame::before {
+  top: 0; left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-frame::after {
+  bottom: 0; right: 0;
+  border-width: 0 1px 1px 0;
+}
+.corner-frame:hover::before,
+.corner-frame:hover::after {
+  border-color: var(--accent-bright);
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-script {
+  font-family: 'Alex Brush', cursive;
+  font-weight: 400;
+}
+.font-body {
+  font-family: 'Poppins', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Hairline horizontal divider with optional center diamond ornament */
+.hairline {
+  height: 1px;
+  background: var(--hairline);
+}
+.hairline-accent {
+  height: 1px;
+  background: var(--hairline-accent);
+}
+
+.flourish-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.flourish-divider::before,
+.flourish-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hairline-accent), transparent);
+}
+.flourish-diamond {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--accent-bright);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+
+/* ============================================================
+   SIDEBAR SPECIFIC
+   ============================================================ */
+.sidebar-conv-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.sidebar-conv-item:hover {
+  background: rgba(122, 20, 32, 0.12);
+  color: var(--text-primary);
+}
+.sidebar-conv-item.active {
+  background: rgba(122, 20, 32, 0.20);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+/* Search result card in sidebar (matching portfolio "education card" aesthetic) */
+.search-result-card {
+  position: relative;
+  padding: 10px 12px 10px 20px;
+  border-radius: 8px;
+  background: var(--glass-card);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.search-result-card::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+}
+.search-result-card:hover {
+  background: rgba(122, 20, 32, 0.15);
+  border-color: var(--border-accent);
+}
+
+/* ============================================================
+   CHAT INPUT BAR PILL SHAPE
+   ============================================================ */
+.input-pill {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-pill:focus-within {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--input-focus-glow), 0 0 20px var(--accent-glow-sm);
+}
+
+/* ============================================================
+   BUTTON VARIANTS
+   ============================================================ */
+.btn-rose {
+  background: linear-gradient(135deg, var(--rose-700), var(--rose-600));
+  color: #f5f0ee;
+  border: 1px solid rgba(154, 28, 42, 0.40);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+.btn-rose:hover {
+  background: linear-gradient(135deg, var(--rose-600), var(--rose-500));
+  box-shadow: 0 4px 18px var(--accent-glow);
+  transform: translateY(-1px);
+}
+.btn-rose:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+  padding: 6px;
+}
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: rgba(245, 240, 238, 0.06);
+}
+
+/* ============================================================
+   STATUS / LIVE CHIPS
+   ============================================================ */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(122, 20, 32, 0.18);
+  border: 1px solid var(--border-accent);
+  color: var(--rose-200);
+  font-size: 11px;
+  font-weight: 500;
+  animation: chip-in 0.2s ease-out forwards;
+}
+
+/* Connection dot */
+.conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.conn-dot.connected    { background: #22c55e; box-shadow: 0 0 4px rgba(34,197,94,0.6); }
+.conn-dot.reconnecting { background: #f59e0b; animation: blink 1s infinite; }
+.conn-dot.offline      { background: #6b7280; }
+
+/* ============================================================
+   MESSAGE BUBBLES
+   ============================================================ */
+.msg-user {
+  background: var(--user-bubble);
+  border: 1px solid var(--user-bubble-border);
+  border-radius: 18px 18px 4px 18px;
+  padding: 12px 16px;
+  color: #f5f0ee;
+  box-shadow: 0 2px 12px rgba(92, 15, 22, 0.30);
+}
+.msg-assistant {
+  background: var(--assistant-bubble);
+  border: 1px solid var(--assistant-bubble-border);
+  border-radius: 4px 18px 18px 18px;
+  backdrop-filter: blur(6px);
+}
+
+/* ============================================================
+   VOICE WAVEFORM BUBBLE (voice note message)
+   ============================================================ */
+.voice-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(92, 15, 22, 0.25);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  max-width: 260px;
+}
+
+/* ============================================================
+   FILTER PILL BUTTONS (Sidebar search filters)
+   ============================================================ */
+.filter-pill {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--hairline);
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.filter-pill:hover {
+  border-color: var(--border-accent);
+  color: var(--rose-200);
+  background: rgba(122, 20, 32, 0.12);
+}
+.filter-pill.active {
+  background: var(--user-bubble);
+  border-color: var(--user-bubble-border);
+  color: #f5f0ee;
+}
+
+/* ============================================================
+   COMMAND PALETTE OVERLAY
+   ============================================================ */
+.cmd-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 2, 4, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+  animation: fade-in 0.15s ease-out;
+}
+.cmd-palette-panel {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-accent);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--hairline-accent);
+  overflow: hidden;
+  animation: slide-up 0.18s ease-out;
+}
+
+/* ============================================================
+   MARK / HIGHLIGHTED TEXT in search results
+   ============================================================ */
+mark.search-hit {
+  background: rgba(154, 29, 43, 0.35);
+  color: var(--rose-100);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   CODE BLOCK STYLES
+   ============================================================ */
+pre code {
+  display: block;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   PROGRESS / AUDIO WAVEFORM BAR
+   ============================================================ */
+.waveform-track {
+  flex: 1;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.waveform-bar {
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(122, 20, 32, 0.35);
+  min-height: 3px;
+  transition: background 0.1s;
+}
+.waveform-bar.played {
+  background: var(--accent-bright);
+}
+
+/* ============================================================
+   MARKDOWN INSIDE CHAT — Override for Elegant Rose palette
+   ============================================================ */
+.prose-rose blockquote {
+  border-left: 3px solid var(--accent-bright);
+  padding-left: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 8px 0;
+}
+.prose-rose a {
+  color: var(--rose-300);
+  text-underline-offset: 2px;
+  text-decoration: underline;
+}
+.prose-rose a:hover {
+  color: var(--rose-200);
+}
+.prose-rose code {
+  background: rgba(92, 15, 22, 0.30);
+  border: 1px solid var(--hairline-accent);
+  color: var(--rose-200);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82em;
+}
+.prose-rose h1, .prose-rose h2, .prose-rose h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--text-primary);
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+
+/* ============================================================
+   ARIA LIVE REGION (visually hidden but announced by SR)
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   FOCUS STATES — visible against dark backgrounds
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

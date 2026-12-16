@@ -1,0 +1,6 @@
+services:
+  newfolder2:
+    image: newfolder2
+    build:
+      context: .
+      dockerfile: ./Dockerfile

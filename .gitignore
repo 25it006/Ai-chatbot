@@ -1,0 +1,21 @@
+# Node modules
+node_modules/
+.npm
+
+# Build outputs
+dist/
+build/
+
+# Local databases & uploads
+data/
+uploads/
+*.log
+
+# Environments & secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
